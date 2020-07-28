@@ -8,7 +8,7 @@
 * **Block Modifiers** - modifiers based on blocks state around a player in a 24 * 8 * 24 area around the player
 * **Tile Entity Modifiers** - modifiers based on the tile entities of blocks around the player
 
-## Base Modifiers
+## Constructor
 The base constructor for a modifier goes like this:
 `public BaseModifier(String name, float change, float potency)`
 Parameters:
@@ -16,7 +16,7 @@ Parameters:
 * **float change** - The heat change this modifier brings to the table. Can be positive or negative. See the overview table for several change values.
 * **float potency** - The potency with which the player's temperature should change. This is added to all of the other values for a total value. See the overview table for several change values.
  
-## Environmental Modifiers
-To implement such a modifier, you need to access the **TemperatureRegistry** class and use the `ENVIRONMENTAL.add(IEnvironmentalTemperatureProvider)` method.
+### The **EnvironmentalModifier**, **ItemModifier** and **BlockModifier** inherit the **BaseModifier** class directly. **TileEntityModifier** inherits **BlockModifier**.
 
-The provider interface is a functional interface so you can just use `TemperatureRegistry.EVIRONMENTAL.add((player) -> new EnvironmentalModifier(...))`
+### The **BlockModifier** and it's children's constructors can take an additional parameter:
+* **boolean affectedByDistance** - If true, the modifier's change and potency will be at 100% when directly on it's block and diminishing to 0% at 12 blocks distance. If false, it is at 100% all the time if within the search radius.
