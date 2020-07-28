@@ -31,7 +31,8 @@ Use the parameters however you like to return a modifier. For tile entities you 
 
 Example:
 
-`TemperatureRegistry.TILE_ENTITY register((tile, player) ->{
+```Java
+TemperatureRegistry.TILE_ENTITY register((tile, player) ->{
     if(tile instanceof TECharcoalForge) {
 	TECharcoalForge forge = (TECharcoalForge)tile;
 	float temp = forge.getField(TECharcoalForge.FIELD_TEMPERATURE);
@@ -42,4 +43,4 @@ Example:
 	return null;
     }
 });
-`
+```
