@@ -17,5 +17,6 @@ Parameters:
 * **float potency** - The potency with which the player's temperature should change. This is added to all of the other values for a total value. See the overview table for several change values.
  
 ## Environmental Modifiers
-To implement such a modifier, you need to access the **TemperatureRegistry** class and use the ENVIRONMENTAL.add(IEnvironmentalTemperatureProvider) method.
+To implement such a modifier, you need to access the **TemperatureRegistry** class and use the `ENVIRONMENTAL.add(IEnvironmentalTemperatureProvider)` method.
+
 The provider interface is a functional interface so you can just use `TemperatureRegistry.EVIRONMENTAL.add((player) -> new EnvironmentalModifier(...))`
